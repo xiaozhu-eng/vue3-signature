@@ -6,7 +6,7 @@ const { execFileSync } = require('child_process');
 const root = process.cwd();
 const mirror = path.join(root, 'mirror');
 const archive = '/tmp/echarts-mirror-overlay.tar.gz';
-const overlayURL = 'https://www.kimi.com/apiv2-files/sign-obj/kimi-fs%2Ffiles%2Fblob%2F1948990f1a61f6cae56766dbcc32508aa814f06f2fbd94a8d76a30e463551c0b?filename=echarts-mirror-overlay.tar.gz&sig=fTIAKLil29qL82pmZTNGBEFMJWHDpJJt5ZNQFNffaxk=&t=o';
+const overlayURL = 'https://www.kimi.com/apiv2-files/sign-obj/kimi-fs%2Ffiles%2Fblob%2F9f22417331304331d667cc9b0dc530f4a7419f643d8a43b83df43424c83280dc?filename=echarts-mirror-overlay-v2.tar.gz&sig=WO6aAB25uh9n1yMQHUbTM_2UOIFrQ7_q6XtmJRx-TTw=&t=o';
 
 function run(command, args, cwd = root) {
   console.log(`\n> ${command} ${args.join(' ')}`);
@@ -50,7 +50,7 @@ function removeSourceMaps(dir) {
 
   run('curl', ['-fsSL', '--retry', '3', overlayURL, '-o', archive]);
   const actual = crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex');
-  const expected = '1948990f1a61f6cae56766dbcc32508aa814f06f2fbd94a8d76a30e463551c0b';
+  const expected = '9f22417331304331d667cc9b0dc530f4a7419f643d8a43b83df43424c83280dc';
   if (actual !== expected) throw new Error(`Overlay checksum mismatch: ${actual}`);
   run('tar', ['-xzf', archive, '-C', mirror]);
 
