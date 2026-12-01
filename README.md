@@ -8,3 +8,5 @@
 - 网站：`https://xiaozhu-eng.github.io/vue3-signature/`
 
 镜像保留 Apache-2.0 与第三方运行库许可。公开托管意味着任何知道链接的人都可以访问。
+
+如需重新部署，向 `main` 分支提交更新即可触发发布流程。
